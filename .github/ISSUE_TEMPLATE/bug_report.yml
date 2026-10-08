@@ -1,0 +1,27 @@
+name: Ошибка
+description: Сообщить о проблеме без токенов и содержимого переписки.
+body:
+  - type: markdown
+    attributes:
+      value: Не публикуйте токены, пароли, исходные события или локальный архив. Для уязвимости используйте инструкции в SECURITY.md.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Версия и окружение
+      description: Версия приложения, дистрибутив, Python и systemd.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Как повторить
+      description: Шаги с искусственными сообщениями и ожидаемый результат.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что происходит
+      description: Обезличенная ошибка или диагностический отчёт.
+    validations:
+      required: true

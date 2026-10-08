@@ -1,0 +1,46 @@
+[Unit]
+Description=Telegram Message Vault
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=telegram-vault
+Group=telegram-vault
+WorkingDirectory=/opt/telegram-message-vault
+ExecStart=/opt/telegram-message-vault/.venv/bin/python /opt/telegram-message-vault/start.py run --data-dir /var/lib/telegram-message-vault --systemd-credential
+LoadCredentialEncrypted=vault-password:/etc/credstore.encrypted/telegram-message-vault-password
+StateDirectory=telegram-message-vault
+StateDirectoryMode=0700
+UMask=0077
+Environment=PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=20
+MemoryMax=512M
+MemorySwapMax=0
+LimitCORE=0
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
